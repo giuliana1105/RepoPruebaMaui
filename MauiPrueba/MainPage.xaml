@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:MauiPrueba.Models"
+             x:Class="MauiPrueba.MainPage"
+             Title="CRUD Vehículos">
+
+    <Grid RowDefinitions="Auto, Auto, *, Auto" Padding="20" RowSpacing="10">
+        
+        <!-- Formulario -->
+        <VerticalStackLayout Grid.Row="0" Spacing="10">
+            <Label Text="Marca:" FontAttributes="Bold"/>
+            <Entry x:Name="MarcaEntry" Placeholder="Ingrese la marca" />
+            
+            <Label Text="Modelo:" FontAttributes="Bold"/>
+            <Entry x:Name="ModeloEntry" Placeholder="Ingrese el modelo" />
+            
+            <Label Text="Placa:" FontAttributes="Bold"/>
+            <Entry x:Name="PlacaEntry" Placeholder="Ingrese la placa" />
+        </VerticalStackLayout>
+
+        <!-- Botones de Acción -->
+        <Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="10">
+            <Button Grid.Column="0" Text="Guardar" Clicked="OnSaveClicked" BackgroundColor="Green" TextColor="White"/>
+            <Button Grid.Column="1" Text="Limpiar" Clicked="OnClearClicked" BackgroundColor="Gray" TextColor="White"/>
+        </Grid>
+
+        <!-- Lista de Vehículos -->
+        <CollectionView Grid.Row="2" x:Name="ItemsCollectionView" SelectionMode="Single" SelectionChanged="OnItemSelected">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Vehiculo">
+                    <Frame Margin="0,5" Padding="10" BorderColor="LightGray">
+                        <Grid ColumnDefinitions="*, Auto">
+                            <VerticalStackLayout Grid.Column="0">
+                                <Label Text="{Binding Marca}" FontAttributes="Bold" FontSize="16"/>
+                                <Label Text="{Binding Modelo}" FontSize="14" TextColor="Gray"/>
+                                <Label Text="{Binding Placa}" FontSize="12" TextColor="DarkGray"/>
+                            </VerticalStackLayout>
+                            <Button Grid.Column="1" Text="X" BackgroundColor="Red" TextColor="White" 
+                                    WidthRequest="40" HeightRequest="40" CornerRadius="20"
+                                    CommandParameter="{Binding .}" Clicked="OnDeleteClicked"/>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+</ContentPage>
